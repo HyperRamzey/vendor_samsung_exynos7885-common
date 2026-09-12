@@ -1051,3 +1051,76 @@ install_symlink {
 	symlink_target: "/vendor/lib64/egl/libGLES_mali.so",
 }
 
+
+
+cc_prebuilt_binary {
+	name: "cass",
+	owner: "samsung",
+	strip: {
+		none: true,
+	},
+	target: {
+		android_arm64: {
+			srcs: ["proprietary/vendor/bin/cass"],
+			shared_libs: ["libengmode_client", "libvkmanager_vendor", "libsecril-client", "libcutils", "liblog", "libc++", "libc", "libm", "libdl"],
+		},
+	},
+	compile_multilib: "64",
+	check_elf_files: false,
+	prefer: true,
+	soc_specific: true,
+}
+
+cc_prebuilt_binary {
+	name: "vaultkeeperd",
+	owner: "samsung",
+	strip: {
+		none: true,
+	},
+	target: {
+		android_arm64: {
+			srcs: ["proprietary/vendor/bin/vaultkeeperd"],
+			shared_libs: ["libvkmanager_vendor", "libcutils", "liblog", "libc++", "libc", "libm", "libdl"],
+		},
+	},
+	compile_multilib: "64",
+	check_elf_files: false,
+	prefer: true,
+	soc_specific: true,
+}
+
+cc_prebuilt_binary {
+	name: "vendor.samsung.hardware.security.vaultkeeper@2.0-service",
+	owner: "samsung",
+	strip: {
+		none: true,
+	},
+	target: {
+		android_arm64: {
+			srcs: ["proprietary/vendor/bin/vendor.samsung.hardware.security.vaultkeeper@2.0-service"],
+			shared_libs: ["libvkmanager_vendor", "liblog", "libcutils", "libhidlbase", "libhidltransport", "libutils", "vendor.samsung.hardware.security.vaultkeeper@2.0", "libc++", "libc", "libm", "libdl"],
+		},
+	},
+	compile_multilib: "64",
+	check_elf_files: false,
+	prefer: true,
+	soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+	name: "vendor.samsung.hardware.security.vaultkeeper@2.0",
+	owner: "samsung",
+	strip: {
+		none: true,
+	},
+	target: {
+		android_arm64: {
+			srcs: ["proprietary/vendor/lib64/vendor.samsung.hardware.security.vaultkeeper@2.0.so"],
+			shared_libs: ["libhidlbase", "libhidltransport", "libutils", "libcutils", "liblog", "libc++", "libc", "libm", "libdl"],
+		},
+	},
+	compile_multilib: "64",
+	check_elf_files: false,
+	prefer: true,
+	soc_specific: true,
+}
