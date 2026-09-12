@@ -1080,7 +1080,7 @@ cc_prebuilt_binary {
 	target: {
 		android_arm64: {
 			srcs: ["proprietary/vendor/bin/vaultkeeperd"],
-			shared_libs: ["libvkmanager_vendor", "libcutils", "liblog", "libc++", "libc", "libm", "libdl"],
+			shared_libs: ["libdsms_vendor", "libvkservice", "libcutils", "liblog", "libc++", "libc", "libm", "libdl"],
 		},
 	},
 	compile_multilib: "64",
@@ -1117,6 +1117,60 @@ cc_prebuilt_library_shared {
 		android_arm64: {
 			srcs: ["proprietary/vendor/lib64/vendor.samsung.hardware.security.vaultkeeper@2.0.so"],
 			shared_libs: ["libhidlbase", "libhidltransport", "libutils", "libcutils", "liblog", "libc++", "libc", "libm", "libdl"],
+		},
+	},
+	compile_multilib: "64",
+	check_elf_files: false,
+	prefer: true,
+	soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+	name: "libdsms_vendor",
+	owner: "samsung",
+	strip: {
+		none: true,
+	},
+	target: {
+		android_arm64: {
+			srcs: ["proprietary/vendor/lib64/libdsms_vendor.so"],
+			shared_libs: ["libbase", "liblog", "libutils", "libbinder", "libhidlbase", "vendor.samsung.frameworks.security.dsms@1.0", "libc++", "libc", "libm", "libdl"],
+		},
+	},
+	compile_multilib: "64",
+	check_elf_files: false,
+	prefer: true,
+	soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+	name: "libvkservice",
+	owner: "samsung",
+	strip: {
+		none: true,
+	},
+	target: {
+		android_arm64: {
+			srcs: ["proprietary/vendor/lib64/libvkservice.so"],
+			shared_libs: ["libcutils", "liblog", "libteecl", "libc++", "libc", "libm", "libdl"],
+		},
+	},
+	compile_multilib: "64",
+	check_elf_files: false,
+	prefer: true,
+	soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+	name: "vendor.samsung.frameworks.security.dsms@1.0",
+	owner: "samsung",
+	strip: {
+		none: true,
+	},
+	target: {
+		android_arm64: {
+			srcs: ["proprietary/vendor/lib64/vendor.samsung.frameworks.security.dsms@1.0.so"],
+			shared_libs: ["libhidlbase", "liblog", "libutils", "libcutils", "libc++", "libc", "libm", "libdl"],
 		},
 	},
 	compile_multilib: "64",
