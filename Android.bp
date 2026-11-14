@@ -534,7 +534,22 @@ cc_prebuilt_library_shared {
                 },
         },
         compile_multilib: "32",
-        prefer: true,
+        prefer: true,  // DERP: measured 2026-11-03, do NOT source-build these. With prefer:false
+        // for provider@2.4/2.5-legacy and camera.device@{1.0,3.2,3.3,3.4,3.5}-impl the AOSP
+        // libraries build and install cleanly (staged md5s verified, 3 cameras enumerated,
+        // provider stable, 0 crashes, front RAW still advertised) and yet AGC's HDR+ still
+        // path silently stops completing: no still file, pckHdrZsl#endPayload 0 instead of 1,
+        // no error anywhere in the camera pipeline. Samsung's wrappers are not behaviourally
+        // interchangeable. Flipping only 1.0-impl does not even compile: LegacyCameraProvider
+        // Impl_2_4.cpp:25-26 includes CameraDevice_1_0.h and CameraDevice_3_3.h, which are
+        // exported by these modules, so the whole set moves together. Aux rear lenses must
+        // instead be reached by patching camera.exynos7904.so's ID->camInfoIndex mapping.
+        // docs/projects/CAMERA.md section 8ab.  // DERP: build android.hardware.camera.provider@2.4/2.5-legacy from AOSP
+        // source instead of shipping Samsung's older blob. The blob predates the header we
+        // compile against (nm -DC shows no __tree<int symbol, i.e. no mLegacyCameras member),
+        // so any subclass that touches base-class state per today's header reads the wrong
+        // offsets - measured SIGSEGV in SamsungCameraProvider()+406 and inside the shim's own
+        // SortedVectorImpl::add. See docs/projects/CAMERA.md section 8ab.
         soc_specific: true,
 }
 
@@ -551,7 +566,22 @@ cc_prebuilt_library_shared {
                 },
         },
         compile_multilib: "32",
-        prefer: true,
+        prefer: true,  // DERP: measured 2026-11-03, do NOT source-build these. With prefer:false
+        // for provider@2.4/2.5-legacy and camera.device@{1.0,3.2,3.3,3.4,3.5}-impl the AOSP
+        // libraries build and install cleanly (staged md5s verified, 3 cameras enumerated,
+        // provider stable, 0 crashes, front RAW still advertised) and yet AGC's HDR+ still
+        // path silently stops completing: no still file, pckHdrZsl#endPayload 0 instead of 1,
+        // no error anywhere in the camera pipeline. Samsung's wrappers are not behaviourally
+        // interchangeable. Flipping only 1.0-impl does not even compile: LegacyCameraProvider
+        // Impl_2_4.cpp:25-26 includes CameraDevice_1_0.h and CameraDevice_3_3.h, which are
+        // exported by these modules, so the whole set moves together. Aux rear lenses must
+        // instead be reached by patching camera.exynos7904.so's ID->camInfoIndex mapping.
+        // docs/projects/CAMERA.md section 8ab.  // DERP: build android.hardware.camera.provider@2.4/2.5-legacy from AOSP
+        // source instead of shipping Samsung's older blob. The blob predates the header we
+        // compile against (nm -DC shows no __tree<int symbol, i.e. no mLegacyCameras member),
+        // so any subclass that touches base-class state per today's header reads the wrong
+        // offsets - measured SIGSEGV in SamsungCameraProvider()+406 and inside the shim's own
+        // SortedVectorImpl::add. See docs/projects/CAMERA.md section 8ab.
         soc_specific: true,
 }
 
@@ -791,7 +821,20 @@ cc_prebuilt_library_shared {
                 },
         },
         compile_multilib: "32",
-        prefer: true,
+        prefer: true,  // DERP: measured 2026-11-03, do NOT source-build these. With prefer:false
+        // for provider@2.4/2.5-legacy and camera.device@{1.0,3.2,3.3,3.4,3.5}-impl the AOSP
+        // libraries build and install cleanly (staged md5s verified, 3 cameras enumerated,
+        // provider stable, 0 crashes, front RAW still advertised) and yet AGC's HDR+ still
+        // path silently stops completing: no still file, pckHdrZsl#endPayload 0 instead of 1,
+        // no error anywhere in the camera pipeline. Samsung's wrappers are not behaviourally
+        // interchangeable. Flipping only 1.0-impl does not even compile: LegacyCameraProvider
+        // Impl_2_4.cpp:25-26 includes CameraDevice_1_0.h and CameraDevice_3_3.h, which are
+        // exported by these modules, so the whole set moves together. Aux rear lenses must
+        // instead be reached by patching camera.exynos7904.so's ID->camInfoIndex mapping.
+        // docs/projects/CAMERA.md section 8ab.  // DERP: the AOSP source of this module exports CameraDevice_1_0.h, which
+        // hardware/interfaces/camera/provider/2.4/default/LegacyCameraProviderImpl_2_4.cpp:25
+        // includes; with the blob preferred that header is not on the include path and the AOSP
+        // provider shim cannot compile (docs/projects/CAMERA.md section 8ab).
         soc_specific: true,
 }
 
@@ -808,7 +851,19 @@ cc_prebuilt_library_shared {
                 },
         },
         compile_multilib: "32",
-        prefer: true,
+        prefer: true,  // DERP: measured 2026-11-03, do NOT source-build these. With prefer:false
+        // for provider@2.4/2.5-legacy and camera.device@{1.0,3.2,3.3,3.4,3.5}-impl the AOSP
+        // libraries build and install cleanly (staged md5s verified, 3 cameras enumerated,
+        // provider stable, 0 crashes, front RAW still advertised) and yet AGC's HDR+ still
+        // path silently stops completing: no still file, pckHdrZsl#endPayload 0 instead of 1,
+        // no error anywhere in the camera pipeline. Samsung's wrappers are not behaviourally
+        // interchangeable. Flipping only 1.0-impl does not even compile: LegacyCameraProvider
+        // Impl_2_4.cpp:25-26 includes CameraDevice_1_0.h and CameraDevice_3_3.h, which are
+        // exported by these modules, so the whole set moves together. Aux rear lenses must
+        // instead be reached by patching camera.exynos7904.so's ID->camInfoIndex mapping.
+        // docs/projects/CAMERA.md section 8ab.  // DERP: source-build together with provider@2.4/2.5-legacy; the AOSP shim
+        // includes this module's headers (CameraDevice_3_*.h) and cannot compile while the
+        // blob is preferred. docs/projects/CAMERA.md section 8ab.
         soc_specific: true,
 }
 
@@ -825,7 +880,19 @@ cc_prebuilt_library_shared {
                 },
         },
         compile_multilib: "32",
-        prefer: true,
+        prefer: true,  // DERP: measured 2026-11-03, do NOT source-build these. With prefer:false
+        // for provider@2.4/2.5-legacy and camera.device@{1.0,3.2,3.3,3.4,3.5}-impl the AOSP
+        // libraries build and install cleanly (staged md5s verified, 3 cameras enumerated,
+        // provider stable, 0 crashes, front RAW still advertised) and yet AGC's HDR+ still
+        // path silently stops completing: no still file, pckHdrZsl#endPayload 0 instead of 1,
+        // no error anywhere in the camera pipeline. Samsung's wrappers are not behaviourally
+        // interchangeable. Flipping only 1.0-impl does not even compile: LegacyCameraProvider
+        // Impl_2_4.cpp:25-26 includes CameraDevice_1_0.h and CameraDevice_3_3.h, which are
+        // exported by these modules, so the whole set moves together. Aux rear lenses must
+        // instead be reached by patching camera.exynos7904.so's ID->camInfoIndex mapping.
+        // docs/projects/CAMERA.md section 8ab.  // DERP: source-build together with provider@2.4/2.5-legacy; the AOSP shim
+        // includes this module's headers (CameraDevice_3_*.h) and cannot compile while the
+        // blob is preferred. docs/projects/CAMERA.md section 8ab.
         soc_specific: true,
 }
 
@@ -842,7 +909,19 @@ cc_prebuilt_library_shared {
                 },
         },
         compile_multilib: "32",
-        prefer: true,
+        prefer: true,  // DERP: measured 2026-11-03, do NOT source-build these. With prefer:false
+        // for provider@2.4/2.5-legacy and camera.device@{1.0,3.2,3.3,3.4,3.5}-impl the AOSP
+        // libraries build and install cleanly (staged md5s verified, 3 cameras enumerated,
+        // provider stable, 0 crashes, front RAW still advertised) and yet AGC's HDR+ still
+        // path silently stops completing: no still file, pckHdrZsl#endPayload 0 instead of 1,
+        // no error anywhere in the camera pipeline. Samsung's wrappers are not behaviourally
+        // interchangeable. Flipping only 1.0-impl does not even compile: LegacyCameraProvider
+        // Impl_2_4.cpp:25-26 includes CameraDevice_1_0.h and CameraDevice_3_3.h, which are
+        // exported by these modules, so the whole set moves together. Aux rear lenses must
+        // instead be reached by patching camera.exynos7904.so's ID->camInfoIndex mapping.
+        // docs/projects/CAMERA.md section 8ab.  // DERP: source-build together with provider@2.4/2.5-legacy; the AOSP shim
+        // includes this module's headers (CameraDevice_3_*.h) and cannot compile while the
+        // blob is preferred. docs/projects/CAMERA.md section 8ab.
         soc_specific: true,
 }
 
@@ -859,7 +938,19 @@ cc_prebuilt_library_shared {
                 },
         },
         compile_multilib: "32",
-        prefer: true,
+        prefer: true,  // DERP: measured 2026-11-03, do NOT source-build these. With prefer:false
+        // for provider@2.4/2.5-legacy and camera.device@{1.0,3.2,3.3,3.4,3.5}-impl the AOSP
+        // libraries build and install cleanly (staged md5s verified, 3 cameras enumerated,
+        // provider stable, 0 crashes, front RAW still advertised) and yet AGC's HDR+ still
+        // path silently stops completing: no still file, pckHdrZsl#endPayload 0 instead of 1,
+        // no error anywhere in the camera pipeline. Samsung's wrappers are not behaviourally
+        // interchangeable. Flipping only 1.0-impl does not even compile: LegacyCameraProvider
+        // Impl_2_4.cpp:25-26 includes CameraDevice_1_0.h and CameraDevice_3_3.h, which are
+        // exported by these modules, so the whole set moves together. Aux rear lenses must
+        // instead be reached by patching camera.exynos7904.so's ID->camInfoIndex mapping.
+        // docs/projects/CAMERA.md section 8ab.  // DERP: source-build together with provider@2.4/2.5-legacy; the AOSP shim
+        // includes this module's headers (CameraDevice_3_*.h) and cannot compile while the
+        // blob is preferred. docs/projects/CAMERA.md section 8ab.
         soc_specific: true,
 }
 
