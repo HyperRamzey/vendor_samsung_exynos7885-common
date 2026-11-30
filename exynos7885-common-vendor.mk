@@ -107,7 +107,11 @@ PRODUCT_PACKAGES += \
     cass \
     vaultkeeperd \
     vendor.samsung.hardware.security.vaultkeeper@2.0 \
-    vendor.samsung.hardware.security.vaultkeeper@2.0-service     libdsms_vendor     libvkservice     vendor.samsung.frameworks.security.dsms@1.0
+    vendor.samsung.hardware.security.vaultkeeper@2.0-service \
+    libdsms_vendor \
+    libvkservice \
+    vendor.samsung.frameworks.security.dsms@1.0
+
 PRODUCT_PACKAGES += \
     libGLES_mali_libOpenCL_symlink32 \
     libGLES_mali_libOpenCL.so_symlink32 \
